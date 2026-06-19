@@ -326,16 +326,6 @@ Make sure Superwhisper has created recordings and that the local database exists
 %LOCALAPPDATA%\com.superwhisper.app\database\superwhisper.sqlite
 ```
 
-## Preparing for a Raycast Store or Personal Store
-
-Before publishing:
-
-1. Run `npm run lint`.
-2. Run `npm run build`.
-3. Confirm `package.json` metadata, command titles, icons, and descriptions.
-4. Test each command in Raycast development mode with `npm run dev`.
-5. Verify the bundled Windows helpers are intentional and documented.
-6. Confirm no local Superwhisper data, recordings, secrets, or generated cache files are committed.
 
 ## Development Notes
 
