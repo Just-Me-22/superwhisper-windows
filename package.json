@@ -1,0 +1,120 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "superwhisper-windows",
+  "title": "Superwhisper",
+  "description": "Control Superwhisper on Windows — toggle recording, create and edit modes, switch the active mode, and browse past recordings.",
+  "icon": "icon.png",
+  "author": "Just_Me",
+  "license": "MIT",
+  "version": "1.0.0",
+  "platforms": [
+    "Windows"
+  ],
+  "categories": [
+    "Productivity",
+    "Developer Tools"
+  ],
+  "commands": [
+    {
+      "name": "toggle-recording",
+      "title": "Toggle Recording",
+      "subtitle": "Superwhisper",
+      "description": "Start or stop a Superwhisper recording by simulating the configured global hotkey",
+      "mode": "no-view",
+      "icon": "command-icon.png",
+      "entry": "src/toggle-recording.ts"
+    },
+    {
+      "name": "switch-mode",
+      "title": "Switch Active Mode",
+      "subtitle": "Superwhisper",
+      "description": "List Superwhisper modes and set the active one",
+      "mode": "view",
+      "icon": "command-icon.png",
+      "entry": "src/switch-mode.tsx"
+    },
+    {
+      "name": "create-mode",
+      "title": "Create Mode",
+      "subtitle": "Superwhisper",
+      "description": "Create a new Superwhisper mode with a form",
+      "mode": "view",
+      "icon": "command-icon.png",
+      "entry": "src/create-mode.tsx"
+    },
+    {
+      "name": "edit-mode",
+      "title": "Edit Mode",
+      "subtitle": "Superwhisper",
+      "description": "List Superwhisper modes and edit one in a form",
+      "mode": "view",
+      "icon": "command-icon.png",
+      "entry": "src/edit-mode.tsx"
+    },
+    {
+      "name": "search-recordings",
+      "title": "Search Recordings",
+      "subtitle": "Superwhisper",
+      "description": "Browse and search past Superwhisper recordings",
+      "mode": "view",
+      "icon": "command-icon.png",
+      "entry": "src/search-recordings.tsx"
+    },
+    {
+      "name": "recent-recordings",
+      "title": "Recent Recordings",
+      "subtitle": "Superwhisper",
+      "description": "Quick access to your latest Superwhisper recordings",
+      "mode": "view",
+      "icon": "command-icon.png",
+      "entry": "src/recent-recordings.tsx"
+    },
+    {
+      "name": "open-superwhisper",
+      "title": "Open Superwhisper",
+      "subtitle": "Superwhisper",
+      "description": "Open or focus Superwhisper, or restart it to reload mode changes",
+      "mode": "no-view",
+      "icon": "command-icon.png",
+      "entry": "src/open-superwhisper.ts"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "superwhisperPath",
+      "title": "Superwhisper Path",
+      "description": "Custom path to the Superwhisper executable. Leave empty to auto-detect.",
+      "type": "file",
+      "required": false,
+      "placeholder": "C:\\Users\\You\\AppData\\Local\\superwhisper\\Superwhisper.exe"
+    },
+    {
+      "name": "toggleShortcut",
+      "title": "Toggle Recording Shortcut",
+      "description": "Override the hotkey used to toggle recording (e.g. \"End\"). Leave empty to use Superwhisper's configured shortcut.",
+      "type": "textfield",
+      "required": false,
+      "placeholder": "End"
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^1.104.1",
+    "@raycast/utils": "^1.17.0"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^2.0.4",
+    "@types/node": "^22.13.10",
+    "@types/react": "19.0.10",
+    "cross-env": "^10.1.0",
+    "eslint": "^9.22.0",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.2"
+  },
+  "scripts": {
+    "build": "ray build",
+    "dev": "cross-env CHOKIDAR_USEPOLLING=true ray develop",
+    "lint": "ray lint",
+    "fix-lint": "ray lint --fix",
+    "publish": "ray publish"
+  }
+}
